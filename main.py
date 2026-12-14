@@ -1,29 +1,35 @@
-import os
+"""Mom's golden-broth trick, reduced to the single line it deserves.
 
-# One pot of chicken soup, one onion-skin trick, and the lime at the end.
-LINE = (
-    "Mom's chicken soup: simmer it with the onion skin still on for "
-    "that golden broth, then finish with a squeeze of lime and torn "
-    "coriander at the table."
+The entry is one sentence of kitchen wisdom; the rest of this file
+guards the character gate and serves the line to the judge.
+"""
+from pathlib import Path
+
+# Taste-of-home gate: two hundred characters, no more.
+CEILING = 200
+SERVING_BOWL = Path("/output/entry.txt")
+
+RECIPE = (
+    "Mom's chicken soup: simmer it with the onion skin still on for that golden broth, "
+    "then finish with a squeeze of lime and torn coriander at the table."
 )
 
 
-GATE = 200  # competition character limit; the soup trick must fit
+def ladle() -> str:
+    """Spoon out the recipe line, checking it fits before serving."""
+    if len(RECIPE) > CEILING:
+        raise ValueError(f"recipe needs {len(RECIPE)} chars; gate is {CEILING}")
+    if RECIPE.strip() != RECIPE:
+        raise ValueError("trim the garnish: no stray spaces at the edges")
+    return RECIPE
 
 
-def entry_line():
-    """Return the one line, exactly as it goes to the judge."""
-    assert len(LINE) <= GATE, f"line is {len(LINE)} chars, gate is {GATE}"
-    return LINE
-
-
-def main():
-    """Write the line where the judge expects it."""
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as entry:
-        entry.write(entry_line())
-    print(entry_line())
+def serve() -> None:
+    """Put the line on the judge's table and announce it in the log."""
+    SERVING_BOWL.parent.mkdir(parents=True, exist_ok=True)
+    SERVING_BOWL.write_text(ladle(), encoding="utf-8")
+    print(ladle())
 
 
 if __name__ == "__main__":
-    main()
+    serve()
