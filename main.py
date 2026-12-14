@@ -1,8 +1,10 @@
 import os
 
-# First draft of the line.
+# Second pass: tightening the wording.
 LINE = (
-    "Mom's chicken soup tastes like home with lime and coriander."
+    "Mom's chicken soup: simmer it with the onion skin still on for "
+    "that golden broth, then finish with a squeeze of lime and torn "
+    "coriander at the table, honestly."
 )
 
 
