@@ -1,10 +1,10 @@
 import os
 
-# Second pass: tightening the wording.
+# One pot of chicken soup, one onion-skin trick, and the lime at the end.
 LINE = (
     "Mom's chicken soup: simmer it with the onion skin still on for "
     "that golden broth, then finish with a squeeze of lime and torn "
-    "coriander at the table, honestly."
+    "coriander at the table."
 )
 
 
