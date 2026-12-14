@@ -31,5 +31,10 @@ def serve() -> None:
     print(ladle())
 
 
+def recipe_length() -> int:
+    """Report how much of the gate the soup trick actually uses."""
+    return len(ladle())
+
+
 if __name__ == "__main__":
     serve()
